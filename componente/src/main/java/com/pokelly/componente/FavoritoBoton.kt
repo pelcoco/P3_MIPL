@@ -14,7 +14,7 @@ class FavoritoBoton(
     grosorBordeInicial: Int = 6
 )
 {
-        /** Estado actual de favorito (true si está guardado, false si no). */
+        /** Estado actual de favorito (true si está guardado, false si no)*/
         var esFavorito: Boolean = esFavoritoInicial
             private set
 
