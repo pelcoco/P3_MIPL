@@ -1,26 +1,33 @@
 package com.pokelly.app
 
 import android.os.Bundle
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.pokelly.componente.FavoritoBotonView
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        val btnFavorito = findViewById<com.pokelly.componente.FavoritoBotonView>(R.id.btnFavorito)
-        val tvEstado = findViewById<android.widget.TextView>(R.id.tvEstado)
+
+        val btnFavorito = findViewById<FavoritoBotonView>(R.id.btnFavorito)
+        val tvEstado = findViewById<TextView>(R.id.tvEstado)
+
+        // Sincroniza el texto inicial (útil también al girar la pantalla)
+        tvEstado.text = if (btnFavorito.esFavorito) {
+            getString(R.string.estado_favorito)
+        } else {
+            getString(R.string.estado_no_favorito)
+        }
 
         btnFavorito.onFavoritoCambiado = { esFavorito ->
             tvEstado.text = if (esFavorito) {
-                "Estado: Guardado en Favoritos ❤️"
+                getString(R.string.estado_favorito)
             } else {
-                "Estado: No guardado en favoritos"
+                getString(R.string.estado_no_favorito)
             }
         }
-
     }
 }

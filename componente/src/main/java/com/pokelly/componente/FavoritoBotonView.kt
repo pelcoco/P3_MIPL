@@ -92,6 +92,10 @@ class FavoritoBotonView @JvmOverloads constructor(
 
         logica = FavoritoBoton(inicialFav, colorP, colorS, grosor)
         isClickable = true
+
+        if (contentDescription.isNullOrEmpty()) {
+            contentDescription = if (inicialFav) "Quitar de favoritos" else "Añadir a favoritos"
+        }
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -158,6 +162,8 @@ class FavoritoBotonView @JvmOverloads constructor(
         if (!isEnabled) return false
         if (event.action == MotionEvent.ACTION_UP) {
             val nuevoEstado = logica.alternarEstado()
+            contentDescription = if (nuevoEstado) "Quitar de favoritos" else "Añadir a favoritos"
+
             invalidate()
             onFavoritoCambiado?.invoke(nuevoEstado)
             performClick()

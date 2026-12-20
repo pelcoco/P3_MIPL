@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">pokelly_comp_visual</string>
+    <string name="titulo_grupo">Pokelly - Grupo MIPL</string>
+    <string name="estado_no_favorito">Estado: No guardado en favoritos</string>
+    <string name="estado_favorito">Estado: Guardado en Favoritos ❤️</string>
+    <string name="desc_boton_favorito">Botón de favoritos</string>
 </resources>

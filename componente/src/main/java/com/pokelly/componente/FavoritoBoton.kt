@@ -4,8 +4,8 @@ package com.pokelly.componente
  * Gestiona el estado de selección, los colores invertidos, el grosor del borde
  * y el contador de pulsaciones sin depender del framework de Android.
  *
- * @property colorPrincipal Color corporativo principal (por defecto rosa Pokelly #E91E63 (#f07098)).
- * @property colorSecundario Color secundario de contraste (por defecto blanco #FFFFFF, #f0ebe0).
+ * @property colorPrincipal Color corporativo principal (por defecto rosa Pokelly #f07098).
+ * @property colorSecundario Color secundario de contraste (por defecto blanco #F0F0F0).
  */
 class FavoritoBoton(
     esFavoritoInicial: Boolean = false,
